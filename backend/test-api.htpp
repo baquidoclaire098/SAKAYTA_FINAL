@@ -1,0 +1,193 @@
+
+@baseUrl = http://localhost:3000
+@tripId = 19
+
+
+### 1. TEST API CONNECTION (200 OK)
+
+GET {{baseUrl}}/api/test
+
+
+### 2. TEST MYSQL CONNECTION (200 OK)
+
+GET {{baseUrl}}/api/db-test
+
+
+### 3. TEST UNKNOWN ENDPOINT (404 NOT FOUND)
+
+GET {{baseUrl}}/api/unknown
+
+
+### 4. REGISTER TEST PASSENGER (201 CREATED)
+# Returns 409 if the account already exists.
+
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+    "full_name": "API Test Passenger",
+    "email": "api.test@example.com",
+    "password": "SakaytaTest@2026"
+}
+
+
+### 5. LOGIN TEST PASSENGER (200 OK)
+
+# @name loginPassenger
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "api.test@example.com",
+    "password": "SakaytaTest@2026"
+}
+
+
+### 6. INVALID LOGIN (401 UNAUTHORIZED)
+
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "api.test@example.com",
+    "password": "IncorrectPassword"
+}
+
+
+### 7. ACCESS WITHOUT TOKEN (401 UNAUTHORIZED)
+
+GET {{baseUrl}}/api/pickup-requests
+
+
+### 8. GET ALL OWN PICKUP REQUESTS (200 OK)
+
+GET {{baseUrl}}/api/pickup-requests
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
+
+
+### 9. GET NONEXISTENT REQUEST (404 NOT FOUND)
+
+GET {{baseUrl}}/api/pickup-requests/999999
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
+
+
+### 10. GET INVALID REQUEST ID (400 BAD REQUEST)
+
+GET {{baseUrl}}/api/pickup-requests/abc
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
+
+
+### 11. TEST EMPTY POST (400 BAD REQUEST)
+
+POST {{baseUrl}}/api/pickup-requests
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
+Content-Type: application/json
+
+{}
+
+
+### 12. TEST INVALID JSON (400 BAD REQUEST)
+
+POST {{baseUrl}}/api/pickup-requests
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
+Content-Type: application/json
+
+{"trip_id": }
+
+
+### 13. CREATE PICKUP REQUEST (201 CREATED)
+
+# @name createPickup
+POST {{baseUrl}}/api/pickup-requests
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
+Content-Type: application/json
+
+{
+    "trip_id": {{tripId}},
+    "pickup_address": "TEST PICKUP - Dahican, Mati City",
+    "pickup_latitude": 6.9349989,
+    "pickup_longitude": 126.2527796,
+    "number_of_seats": 1,
+    "passenger_notes": "Temporary API testing record"
+}
+
+
+### 14. GET CREATED PICKUP REQUEST (200 OK)
+
+GET {{baseUrl}}/api/pickup-requests/{{createPickup.response.body.$.request_id}}
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
+
+
+### 15. UPDATE OWN PICKUP REQUEST (200 OK)
+
+PUT {{baseUrl}}/api/pickup-requests/{{createPickup.response.body.$.request_id}}
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
+Content-Type: application/json
+
+{
+    "pickup_address": "UPDATED TEST PICKUP - Dahican, Mati City",
+    "number_of_seats": 2,
+    "passenger_notes": "Successfully tested authenticated PUT"
+}
+
+
+### 16. VERIFY UPDATED PICKUP REQUEST (200 OK)
+
+GET {{baseUrl}}/api/pickup-requests/{{createPickup.response.body.$.request_id}}
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
+
+
+### 17. LOGIN ANOTHER DEMO PASSENGER (200 OK)
+
+# @name loginOtherPassenger
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "demo.passenger@example.com",
+    "password": "DemoPassenger@2026"
+}
+
+
+### 18. ACCESS ANOTHER PASSENGER REQUEST (403 FORBIDDEN)
+
+GET {{baseUrl}}/api/pickup-requests/{{createPickup.response.body.$.request_id}}
+Authorization: Bearer {{loginOtherPassenger.response.body.$.token}}
+
+
+### 19. UNAUTHORIZED UPDATE (403 FORBIDDEN)
+
+PUT {{baseUrl}}/api/pickup-requests/{{createPickup.response.body.$.request_id}}
+Authorization: Bearer {{loginOtherPassenger.response.body.$.token}}
+Content-Type: application/json
+
+{
+    "pickup_address": "Unauthorized update test",
+    "number_of_seats": 1
+}
+
+
+### 20. UNAUTHORIZED DELETE (403 FORBIDDEN)
+
+DELETE {{baseUrl}}/api/pickup-requests/{{createPickup.response.body.$.request_id}}
+Authorization: Bearer {{loginOtherPassenger.response.body.$.token}}
+
+
+### 21. DATABASE PERSISTENCE TEST (200 OK)
+# Restart Express before sending this request.
+# Run request 5 again if the token has expired.
+
+GET {{baseUrl}}/api/pickup-requests/{{createPickup.response.body.$.request_id}}
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
+
+
+### 22. DELETE OWN PICKUP REQUEST (204 NO CONTENT)
+
+DELETE {{baseUrl}}/api/pickup-requests/{{createPickup.response.body.$.request_id}}
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
+
+
+### 23. VERIFY DELETED RECORD (404 NOT FOUND)
+
+GET {{baseUrl}}/api/pickup-requests/{{createPickup.response.body.$.request_id}}
+Authorization: Bearer {{loginPassenger.response.body.$.token}}
