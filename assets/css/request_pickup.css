@@ -1,0 +1,727 @@
+
+/* ==========================================
+   BACK LINK
+========================================== */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--navy-light);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   SELECTED TRIP
+========================================== */
+
+.pickup-trip-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+.pickup-trip-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+}
+
+.trip-vehicle-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    background: #E8EFF8;
+    color: var(--navy-light);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+}
+
+.pickup-trip-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.pickup-trip-name h2 {
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.pickup-trip-name h2 i {
+    font-size: 16px;
+    margin: 0 6px;
+}
+
+.pickup-trip-name p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.pickup-trip-fare {
+    text-align: right;
+}
+
+.pickup-trip-fare h2 {
+    color: var(--navy);
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.pickup-trip-fare span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.pickup-trip-details {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    padding: 18px 22px;
+    border-top: 1px solid var(--border);
+    background: var(--background);
+}
+
+.pickup-trip-details span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.pickup-trip-details strong {
+    color: var(--navy);
+    font-size: 14px;
+}
+
+.pickup-trip-details .seat-available {
+    color: #15803D;
+}
+
+
+/* ==========================================
+   PICKUP LAYOUT
+========================================== */
+
+.pickup-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 22px;
+    align-items: start;
+}
+
+.pickup-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.pickup-summary {
+    min-width: 0;
+    position: sticky;
+    top: 95px;
+}
+
+
+/* ==========================================
+   GENERAL CARD
+========================================== */
+
+.pickup-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.pickup-card-heading {
+    margin-bottom: 20px;
+}
+
+.pickup-card-heading h2 {
+    color: var(--navy);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+}
+
+.pickup-card-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   MAPLIBRE MAP
+========================================== */
+
+#pickupMap {
+    width: 100%;
+    height: 350px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #E8EDF3;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Map canvas */
+
+#pickupMap .maplibregl-canvas {
+    outline: none;
+}
+
+/* Map controls */
+
+#pickupMap .maplibregl-ctrl-top-right {
+    top: 8px;
+    right: 8px;
+}
+
+#pickupMap .maplibregl-ctrl-top-left {
+    top: 8px;
+    left: 8px;
+}
+
+#pickupMap .maplibregl-ctrl-bottom-right {
+    right: 8px;
+    bottom: 8px;
+}
+
+#pickupMap .maplibregl-ctrl-bottom-left {
+    left: 8px;
+    bottom: 8px;
+}
+
+/* Map navigation controls */
+
+#pickupMap .maplibregl-ctrl-group {
+    border-radius: 7px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+#pickupMap .maplibregl-ctrl-group button {
+    width: 30px;
+    height: 30px;
+}
+
+/* Map attribution */
+
+#pickupMap .maplibregl-ctrl-attrib {
+    font-size: 10px;
+    border-radius: 5px 0 0 0;
+}
+
+#pickupMap .maplibregl-ctrl-attrib a {
+    color: var(--navy-light);
+}
+
+/* Pickup marker */
+
+.pickup-map-marker {
+    width: 25px;
+    height: 25px;
+    background: #DC2626;
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ==========================================
+   MAP BUTTONS
+========================================== */
+
+.map-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.location-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 14px;
+    background: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.location-btn:hover {
+    background: var(--background);
+    border-color: var(--navy-light);
+}
+
+.location-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   MAP MESSAGE
+========================================== */
+
+.map-message {
+    padding: 12px 14px;
+    background: #E8EFF8;
+    color: var(--navy-light);
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 15px 0 20px;
+}
+
+.map-message.success {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.map-message.error {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+
+/* ==========================================
+   MAP ATTRIBUTION
+========================================== */
+
+.map-attribution {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.map-attribution a {
+    color: var(--navy-light);
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   FORM FIELDS
+========================================== */
+
+.pickup-field {
+    margin-bottom: 18px;
+}
+
+.pickup-field:last-child {
+    margin-bottom: 0;
+}
+
+.pickup-field label {
+    display: block;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.required {
+    color: #DC2626;
+}
+
+.pickup-field input,
+.pickup-field select,
+.pickup-field textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 13px;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    font-family: inherit;
+}
+
+.pickup-field input:focus,
+.pickup-field select:focus,
+.pickup-field textarea:focus {
+    border-color: var(--navy-light);
+    box-shadow: 0 0 0 3px rgba(22, 54, 92, 0.08);
+}
+
+.pickup-field input[readonly] {
+    background: var(--background);
+    color: var(--muted);
+}
+
+.pickup-field textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.pickup-field small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+.coordinate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.coordinate-grid .pickup-field {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   SEAT CONTROL
+========================================== */
+
+.seat-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.seat-control button {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--navy);
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.seat-control button:hover {
+    background: var(--background);
+}
+
+.seat-control button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.seat-control input {
+    width: 70px;
+    height: 40px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    appearance: textfield;
+}
+
+.seat-control input::-webkit-inner-spin-button,
+.seat-control input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+
+/* ==========================================
+   FARE SUMMARY
+========================================== */
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.summary-row span {
+    color: var(--muted);
+}
+
+.summary-row strong {
+    color: var(--navy);
+    text-align: right;
+}
+
+.summary-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+}
+
+.summary-total {
+    margin-bottom: 22px;
+}
+
+.summary-total span {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.summary-total h2 {
+    font-size: 32px;
+    color: var(--navy);
+}
+
+
+/* ==========================================
+   PAYMENT NOTICE
+========================================== */
+
+.payment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #E8EFF8;
+    color: var(--navy-light);
+    padding: 15px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.payment-notice > i {
+    font-size: 17px;
+}
+
+.payment-notice strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.payment-notice p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   AGREEMENT
+========================================== */
+
+.agreement {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.agreement input {
+    accent-color: var(--navy);
+    margin-top: 3px;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.submit-pickup-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 45px;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.submit-pickup-btn:hover {
+    background: var(--navy-light);
+}
+
+.submit-pickup-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cancel-pickup-btn {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.cancel-pickup-btn:hover {
+    background: var(--background);
+}
+
+
+/* ==========================================
+   FORM MESSAGES
+========================================== */
+
+#formMessage {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#formMessage.error {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+#formMessage.success {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+#formMessage.info {
+    background: #E8EFF8;
+    color: var(--navy-light);
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .pickup-layout {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 15px;
+    }
+
+    .pickup-card {
+        padding: 18px;
+    }
+
+}
+
+
+@media (max-width: 1000px) {
+
+    .pickup-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pickup-summary {
+        position: static;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .pickup-trip-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pickup-trip-header {
+        flex-wrap: wrap;
+    }
+
+    .pickup-trip-name h2 {
+        font-size: 17px;
+    }
+
+    #pickupMap {
+        height: 300px;
+    }
+
+    .map-actions {
+        flex-direction: column;
+    }
+
+    .location-btn {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .coordinate-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pickup-trip-fare {
+        text-align: left;
+    }
+
+    .pickup-trip-details {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   INLINE FIELD VALIDATION
+========================================== */
+
+.field-error {
+    display: block;
+    color: #DC2626 !important;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.pickup-field .is-invalid {
+    border-color: #DC2626 !important;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.08);
+}
+
+.agreement.is-invalid {
+    color: #DC2626;
+}
