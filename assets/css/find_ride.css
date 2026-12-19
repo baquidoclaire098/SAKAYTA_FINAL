@@ -1,0 +1,543 @@
+
+/* SEARCH RESULTS HEADING */
+
+.results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.results-heading h2 {
+    color: var(--navy);
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.results-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.results-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.results-count {
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.clear-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--navy-light);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.clear-filter:hover {
+    text-decoration: underline;
+}
+
+
+/* ALERT MESSAGE */
+
+.ride-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+    border-radius: 7px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+}
+
+
+/* TRIP RESULTS */
+
+.trip-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* TRIP CARD */
+
+.ride-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.ride-card:hover {
+    box-shadow: 0 5px 18px rgba(11,31,58,0.08);
+}
+
+
+/* VEHICLE HEADER */
+
+.ride-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px;
+}
+
+.vehicle-information {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.vehicle-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #E8EFF8;
+    color: var(--navy-light);
+    font-size: 25px;
+}
+
+.vehicle-details {
+    min-width: 0;
+}
+
+.vehicle-details h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.vehicle-details p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+
+/* TRIP STATUS */
+
+.ride-status {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.ride-status.scheduled {
+    background: #E8EFF8;
+    color: var(--navy-light);
+}
+
+.ride-status.boarding {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+
+/* FARE */
+
+.ride-fare {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.ride-fare h2 {
+    color: var(--navy);
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.ride-fare span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* ROUTE INFORMATION */
+
+.ride-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: var(--background);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 22px;
+}
+
+.route-location {
+    flex: 1;
+    min-width: 0;
+}
+
+.route-location span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.route-location strong {
+    color: var(--navy);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.destination-location {
+    text-align: right;
+}
+
+.route-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--navy-light);
+}
+
+.route-line span {
+    width: 20px;
+    height: 1px;
+    background: #94A3B8;
+}
+
+
+/* TRAVEL DETAILS */
+
+.ride-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 15px;
+    padding: 23px 22px;
+}
+
+.ride-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ride-info > i {
+    color: var(--navy-light);
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.ride-info span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.ride-info strong {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.ride-info .available-seats {
+    color: #15803D;
+}
+
+
+/* TRIP CARD FOOTER */
+
+.ride-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 22px;
+    border-top: 1px solid var(--border);
+}
+
+.ride-footer p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.pickup-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pickup-btn:hover {
+    background: var(--navy-light);
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1200px) {
+
+    .trip-results {
+        grid-template-columns: 1fr;
+    }
+
+    .ride-info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .results-heading {
+        flex-wrap: wrap;
+    }
+
+    .ride-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ride-header,
+    .ride-route,
+    .ride-info-grid,
+    .ride-footer {
+        padding: 16px;
+    }
+
+    .ride-fare h2 {
+        font-size: 21px;
+    }
+
+    .vehicle-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 21px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .ride-header {
+        flex-wrap: wrap;
+    }
+
+    .ride-fare {
+        text-align: left;
+    }
+
+    .ride-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pickup-btn {
+        width: 100%;
+    }
+
+    .route-line span {
+        width: 8px;
+    }
+
+    .route-location strong {
+        font-size: 13px;
+    }
+
+}
+/* ==========================================
+   BOARDING OPTIONS
+========================================== */
+
+.boarding-options-info {
+    background: #ffffff;
+    border: 1px solid #DCE3EB;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.boarding-options-info h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #0B1F3A;
+    font-size: 18px;
+    margin: 0 0 18px;
+}
+
+.boarding-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.boarding-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: #F4F6F9;
+    border: 1px solid #DCE3EB;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.boarding-option-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background: #0B1F3A;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.boarding-option h4 {
+    color: #0B1F3A;
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.boarding-option p {
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* ==========================================
+   BOARDING ACTION BUTTONS
+========================================== */
+
+.ride-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.ride-footer p {
+    flex: 1;
+    min-width: 200px;
+    line-height: 1.6;
+}
+
+.ride-boarding-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ride-boarding-actions .pickup-btn,
+.ride-boarding-actions .terminal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.ride-boarding-actions .pickup-btn {
+    background: #0B1F3A;
+    color: #ffffff;
+    border: 1px solid #0B1F3A;
+}
+
+.ride-boarding-actions .pickup-btn:hover {
+    background: #16365C;
+    border-color: #16365C;
+}
+
+.ride-boarding-actions .terminal-btn {
+    background: #ffffff;
+    color: #0B1F3A;
+    border: 1px solid #0B1F3A;
+}
+
+.ride-boarding-actions .terminal-btn:hover {
+    background: #F4F6F9;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+    .boarding-options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .boarding-options-info {
+        padding: 18px;
+    }
+
+    .ride-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ride-boarding-actions {
+        width: 100%;
+    }
+
+    .ride-boarding-actions .pickup-btn,
+    .ride-boarding-actions .terminal-btn {
+        flex: 1;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .ride-boarding-actions {
+        flex-direction: column;
+    }
+
+    .ride-boarding-actions .pickup-btn,
+    .ride-boarding-actions .terminal-btn {
+        width: 100%;
+    }
+
+}
