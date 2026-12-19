@@ -1,0 +1,28 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Node.js dependencies
+node_modules/
+
+# User-uploaded files
+/uploads/
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db   
+
+# Original database export (pending sanitization)
+/database/sakayta_db.sql
+
+# Temporary timetable patch
+/sakayta_timetable_patch/
+
+# Temporary API testing files
+/api/test_geocode.php
+/api/test_geocode_auth.php
+/api/test_nominatim.php
