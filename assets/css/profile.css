@@ -1,0 +1,958 @@
+
+/* PROFILE PAGE HEADING */
+
+.profile-heading {
+    margin-bottom: 25px;
+}
+
+.profile-heading h1 {
+    color: var(--navy);
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.profile-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* PROFILE LAYOUT */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.profile-left,
+.profile-right {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+
+/* PROFILE CARD */
+
+.profile-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.profile-card-heading {
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-card-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.profile-card-heading h2 i {
+    font-size: 19px;
+}
+
+.profile-card-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* PROFILE OVERVIEW */
+
+.profile-overview {
+    text-align: center;
+}
+
+.profile-photo-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 5px auto 20px;
+}
+
+.profile-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #E8EFF8;
+    border: 4px solid #F4F6F9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-photo i {
+    font-size: 55px;
+    color: var(--navy-light);
+}
+
+
+/* CAMERA BUTTON */
+
+.profile-camera-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 35px;
+    height: 35px;
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.profile-camera-btn:hover {
+    background: var(--navy-light);
+}
+
+
+/* PROFILE NAME AND ROLE */
+
+.profile-overview h2 {
+    font-size: 21px;
+    color: var(--navy);
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.profile-role {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.profile-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: #DCFCE7;
+    color: #166534;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* PROFILE PHOTO ACTIONS */
+
+.profile-photo-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 23px;
+}
+
+#uploadPhotoBtn {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.photo-hint {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+
+/* ACCOUNT INFORMATION */
+
+.account-card .profile-card-heading {
+    margin-bottom: 5px;
+}
+
+.account-card .profile-card-heading h2 {
+    font-size: 16px;
+}
+
+.account-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.account-detail:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.account-detail span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.account-detail strong {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.account-detail .active-status {
+    color: #15803D;
+}
+
+
+/* FORM GRID */
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+.profile-form-group {
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+.profile-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* FORM LABELS */
+
+.profile-form-group label {
+    display: block;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+
+/* FORM INPUTS */
+
+.profile-form-group input,
+.profile-form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.profile-form-group input {
+    height: 44px;
+}
+
+.profile-form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.profile-form-group input:focus,
+.profile-form-group textarea:focus {
+    border-color: var(--navy-light);
+    box-shadow: 0 0 0 3px rgba(22, 54, 92, 0.08);
+}
+
+.profile-form-group input::placeholder,
+.profile-form-group textarea::placeholder {
+    color: #94A3B8;
+}
+
+
+/* READ-ONLY INPUTS */
+
+.profile-form-group input[readonly] {
+    background: var(--background);
+    color: var(--muted);
+    cursor: default;
+}
+
+.profile-form-group input[readonly]:focus {
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+
+/* PASSWORD INPUT WRAPPER */
+
+.profile-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.profile-password-wrapper input {
+    padding-right: 45px;
+}
+
+.profile-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-password-toggle:hover {
+    color: var(--navy);
+}
+
+.password-hint {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* FORM ACTION BUTTONS */
+
+.profile-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* PRIMARY BUTTON */
+
+.profile-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 10px 16px;
+    border: 1px solid var(--navy);
+    border-radius: 6px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.profile-primary-btn:hover {
+    background: var(--navy-light);
+    border-color: var(--navy-light);
+}
+
+
+/* OUTLINE BUTTON */
+
+.profile-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.profile-outline-btn:hover {
+    background: var(--background);
+}
+
+
+/* REMOVE PHOTO BUTTON */
+
+#removePhotoBtn {
+    color: #B91C1C;
+    border-color: #FCA5A5;
+}
+
+#removePhotoBtn:hover {
+    background: #FEE2E2;
+}
+
+
+/* DISABLED BUTTONS */
+
+.profile-primary-btn:disabled,
+.profile-outline-btn:disabled,
+.profile-camera-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* PROFILE MESSAGES */
+
+.profile-message {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.profile-message.success {
+    background: #DCFCE7;
+    border-color: #BBF7D0;
+    color: #166534;
+}
+
+.profile-message.error {
+    background: #FEE2E2;
+    border-color: #FECACA;
+    color: #B91C1C;
+}
+
+.profile-message.info {
+    background: #E8EFF8;
+    border-color: #BFDBFE;
+    color: var(--navy-light);
+}
+
+
+/* HIDDEN ELEMENTS */
+
+.profile-layout [hidden],
+.profile-message[hidden] {
+    display: none !important;
+}
+
+
+/* ACCESSIBILITY */
+
+.profile-primary-btn:focus-visible,
+.profile-outline-btn:focus-visible,
+.profile-camera-btn:focus-visible,
+.profile-password-toggle:focus-visible {
+    outline: 2px solid #60A5FA;
+    outline-offset: 3px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1200px) {
+
+    .profile-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-left,
+    .profile-right {
+        gap: 18px;
+    }
+
+    .profile-form-grid {
+        gap: 0 15px;
+    }
+
+}
+
+
+@media (max-width: 1000px) {
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-left {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .profile-heading h1 {
+        font-size: 24px;
+    }
+
+    .profile-left {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .profile-left .profile-card {
+        width: 100%;
+    }
+
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 18px;
+    }
+
+    .profile-card-heading h2 {
+        font-size: 16px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .profile-card {
+        padding: 15px;
+    }
+
+    .profile-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profile-form-actions button {
+        width: 100%;
+    }
+
+    .profile-photo-actions {
+        flex-direction: column;
+    }
+
+    .profile-photo-actions button {
+        width: 100%;
+    }
+
+    .profile-photo-wrapper,
+    .profile-photo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-photo i {
+        font-size: 45px;
+    }
+
+}
+/* ==========================================
+   DRIVER PROFILE ADDITIONAL STYLES
+========================================== */
+
+.driver-profile-page {
+    min-width: 0;
+    color: #1e293b;
+}
+
+.driver-profile-page .profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.driver-profile-page .profile-card {
+    min-width: 0;
+}
+
+/* DRIVER STATUS BADGES */
+
+.driver-profile-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.driver-profile-badge.approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.driver-profile-badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.driver-profile-badge.expired {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.driver-profile-badge.unavailable {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.driver-profile-page .profile-summary-card
+.driver-profile-badge {
+    align-self: center;
+    margin-bottom: 15px;
+}
+
+/* BUTTONS */
+
+.driver-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    padding: 11px 16px;
+    border: 1px solid #0b1f3a;
+    border-radius: 7px;
+    background: #0b1f3a;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.driver-profile-btn:not(:disabled):hover {
+    background: #16365c;
+}
+
+.driver-profile-btn.secondary {
+    background: #ffffff;
+    border-color: #dce3eb;
+    color: #16365c;
+}
+
+.driver-profile-btn.secondary:hover {
+    background: #edf2f8;
+}
+
+.driver-profile-btn.danger {
+    background: #ffffff;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+.driver-profile-btn.danger:hover {
+    background: #fee2e2;
+}
+
+.driver-profile-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.driver-profile-page .profile-photo-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+/* FORM */
+
+.driver-profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.driver-profile-page .profile-form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+    margin-bottom: 16px;
+}
+
+.driver-profile-page .profile-form-group label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.driver-profile-page .profile-form-group input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #dce3eb;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.driver-profile-page .profile-form-group input:focus {
+    border-color: #16365c;
+}
+
+.driver-profile-page .profile-form-group input[readonly] {
+    background: #f4f6f9;
+    color: #64748b;
+    cursor: default;
+}
+
+.driver-profile-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.driver-profile-hint {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* INFORMATION NOTICE */
+
+.driver-profile-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    margin: 18px 0;
+    border: 1px solid #dce3eb;
+    border-radius: 7px;
+    background: #edf2f8;
+    color: #16365c;
+}
+
+.driver-profile-notice i {
+    margin-top: 3px;
+    font-size: 16px;
+}
+
+.driver-profile-notice p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.driver-profile-notice.warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+/* AUTHORIZED VEHICLES */
+
+.driver-vehicle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.driver-vehicle-card {
+    padding: 18px;
+    border: 1px solid #dce3eb;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.driver-vehicle-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 17px;
+    margin-bottom: 17px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.driver-vehicle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #edf2f8;
+    color: #16365c;
+    font-size: 24px;
+}
+
+.driver-vehicle-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.driver-vehicle-name h3 {
+    margin: 0 0 6px;
+    color: #0b1f3a;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.driver-vehicle-name p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.driver-vehicle-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.driver-vehicle-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.driver-vehicle-details span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.driver-vehicle-details strong {
+    color: #1e293b;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* EMPTY STATE */
+
+.driver-vehicle-empty {
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.driver-vehicle-empty i {
+    color: #94a3b8;
+    font-size: 42px;
+}
+
+.driver-vehicle-empty h3 {
+    margin: 15px 0 8px;
+    color: #334155;
+    font-size: 15px;
+}
+
+.driver-vehicle-empty p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* PASSWORD INPUT */
+
+.driver-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.driver-profile-page
+.driver-password-wrapper input {
+    padding-right: 45px;
+}
+
+.driver-password-wrapper
+.profile-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.driver-profile-page [hidden] {
+    display: none !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .driver-profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .driver-profile-form-actions {
+        justify-content: stretch;
+    }
+
+    .driver-profile-form-actions button {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .driver-vehicle-details {
+        grid-template-columns: 1fr;
+    }
+
+    .driver-vehicle-header {
+        flex-wrap: wrap;
+    }
+
+    .driver-vehicle-card {
+        padding: 14px;
+    }
+
+}
