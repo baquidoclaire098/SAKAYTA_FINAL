@@ -1,0 +1,1311 @@
+/* ==========================================
+   SAKAYTA DRIVER OPERATIONS DASHBOARD
+   EMERALD & CHARCOAL THEME
+========================================== */
+
+.driver-dashboard {
+    --dd-dark: #142d28;
+    --dd-green: #087f68;
+    --dd-hover: #066653;
+    --dd-mint: #eaf5f0;
+    --dd-background: #f5f7f6;
+    --dd-border: #dde5e1;
+    --dd-text: #1e293b;
+    --dd-muted: #64748b;
+
+    min-width: 0;
+    color: var(--dd-text);
+}
+
+.driver-dashboard *,
+.driver-dashboard *::before,
+.driver-dashboard *::after {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   WELCOME BANNER
+========================================== */
+
+.driver-dashboard .driver-welcome {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(220px, 290px);
+    align-items: center;
+    gap: 26px;
+    min-height: 290px;
+    padding: 34px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    border-radius: 24px;
+
+    background: linear-gradient(
+        120deg,
+        #142d28,
+        #16483c,
+        #087f68
+    );
+
+    color: #ffffff;
+    box-shadow: 0 14px 35px rgba(20,45,40,.12);
+    animation: ddEntrance 1.2s ease both;
+}
+
+.driver-welcome::before {
+    content: "";
+    position: absolute;
+    right: -130px;
+    top: -160px;
+    width: 430px;
+    height: 430px;
+    border: 55px solid rgba(255,255,255,.04);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.driver-welcome-content {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.driver-welcome .welcome-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: #a7f3d0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.driver-welcome h1 {
+    margin: 0 0 14px;
+    color: #ffffff;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -1px;
+}
+
+.driver-welcome-content p {
+    max-width: 430px;
+    margin: 0;
+    color: #c8e1d9;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.driver-welcome .welcome-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 9px;
+    background: rgba(255,255,255,.07);
+    color: #d1fae5;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   ANIMATED VEHICLE ILLUSTRATION
+========================================== */
+
+.dd-banner-art {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin-top: 20px;
+    pointer-events: none;
+}
+
+.dd-banner-art svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+.dd-art-bus {
+    animation: ddVehicleFloat 6s ease-in-out infinite;
+}
+
+.dd-art-van {
+    animation: ddVehicleFloat 7s ease-in-out infinite;
+    animation-delay: -2s;
+}
+
+.dd-art-road {
+    animation: ddRoadMovement 12s linear infinite;
+}
+
+.dd-art-orbit {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ddOrbit 35s linear infinite;
+}
+
+
+/* ==========================================
+   AVAILABILITY CARD
+========================================== */
+
+.driver-dashboard .availability-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.06);
+    animation: ddEntrance 1.4s ease both;
+}
+
+.availability-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 23px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.availability-heading i {
+    color: #a7f3d0;
+    font-size: 23px;
+}
+
+.availability-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.availability-badge.available {
+    background: #d1fae5;
+    color: #066653;
+}
+
+.availability-badge.unavailable {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.availability-badge .status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.availability-badge.available .status-dot {
+    animation: ddStatusPulse 2.8s ease-in-out infinite;
+}
+
+#availabilityDescription {
+    margin: 18px 0 0;
+    color: #d1e5de;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   AVAILABILITY SWITCH
+========================================== */
+
+.availability-switch {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 52px;
+    height: 29px;
+}
+
+.availability-switch input {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.switch-slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: #64748b;
+    transition: background .45s ease;
+}
+
+.switch-slider::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,.15);
+    transition: transform .45s ease;
+}
+
+.availability-switch input:checked
++ .switch-slider {
+    background: #22c58b;
+}
+
+.availability-switch input:checked
++ .switch-slider::before {
+    transform: translateX(23px);
+}
+
+.availability-switch input:focus-visible
++ .switch-slider {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.availability-switch input:disabled {
+    cursor: not-allowed;
+}
+
+.availability-switch input:disabled
++ .switch-slider {
+    opacity: .5;
+}
+
+
+/* ==========================================
+   AVAILABILITY MESSAGES
+========================================== */
+
+.availability-message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.availability-message.success {
+    background: #d1fae5;
+    color: #066653;
+}
+
+.availability-message.error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.availability-message.info {
+    background: #eaf5f0;
+    color: #087f68;
+}
+
+.driver-dashboard [hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   LICENSE WARNING
+========================================== */
+
+.driver-license-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 26px;
+    padding: 20px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 14px;
+    color: #92400e;
+    animation: ddEntrance 1.1s ease both;
+}
+
+.driver-license-warning > i {
+    font-size: 24px;
+}
+
+.driver-license-warning strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.driver-license-warning p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   SECTION LABELS
+========================================== */
+
+.dd-section-heading {
+    margin: 0 0 18px;
+}
+
+.dd-section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--dd-dark);
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -.5px;
+}
+
+.dd-section-heading p {
+    margin: 0;
+    color: var(--dd-muted);
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   STATISTICS GRID
+========================================== */
+
+.driver-dashboard .driver-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.driver-stat-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+    min-width: 0;
+    padding: 23px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--dd-border);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(20,45,40,.04);
+
+    transition:
+        transform .5s ease,
+        border-color .5s ease,
+        box-shadow .5s ease;
+
+    animation: ddEntrance 1.1s ease both;
+}
+
+.driver-stat-card:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.driver-stat-card:nth-child(3) {
+    animation-delay: .24s;
+}
+
+.driver-stat-card:nth-child(4) {
+    animation-delay: .36s;
+}
+
+.driver-stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #b8d9ce;
+    box-shadow: 0 12px 28px rgba(20,45,40,.08);
+}
+
+.driver-stat-card::after {
+    content: "";
+    position: absolute;
+    top: -35px;
+    right: -35px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--dd-mint);
+    opacity: .65;
+    pointer-events: none;
+}
+
+.driver-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: var(--dd-mint);
+    color: var(--dd-green);
+    font-size: 24px;
+}
+
+.driver-stat-icon.trips-stat,
+.driver-stat-icon.passengers-stat,
+.driver-stat-icon.completed-stat {
+    background: var(--dd-mint);
+    color: var(--dd-green);
+}
+
+.driver-stat-icon.pending-stat {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.driver-stat-info {
+    min-width: 0;
+}
+
+.driver-stat-info span {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--dd-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.driver-stat-info h2 {
+    margin: 0;
+    color: var(--dd-dark);
+    font-size: 34px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   MAIN CONTENT CARDS
+========================================== */
+
+.driver-dashboard .driver-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.driver-dashboard .driver-card {
+    width: 100%;
+    min-width: 0;
+    padding: 27px;
+    background: #ffffff;
+    border: 1px solid var(--dd-border);
+    border-radius: 20px;
+    box-shadow: 0 5px 22px rgba(20,45,40,.04);
+
+    transition:
+        border-color .5s ease,
+        box-shadow .5s ease;
+
+    animation: ddEntrance 1.3s ease both;
+}
+
+.driver-card:hover {
+    border-color: #b8d9ce;
+    box-shadow: 0 10px 28px rgba(20,45,40,.06);
+}
+
+.driver-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 21px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--dd-border);
+}
+
+.driver-card-heading h2 {
+    margin: 0 0 7px;
+    color: var(--dd-dark);
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.driver-card-heading p {
+    margin: 0;
+    color: var(--dd-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.driver-view-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--dd-border);
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--dd-green);
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+
+    transition:
+        background .4s ease,
+        border-color .4s ease;
+}
+
+.driver-view-link:hover {
+    background: var(--dd-mint);
+    border-color: var(--dd-green);
+    color: var(--dd-green);
+}
+
+
+/* ==========================================
+   UPCOMING TRIP HEADER
+========================================== */
+
+.upcoming-trip-header {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 22px;
+    margin-bottom: 24px;
+    background: linear-gradient(
+        120deg,
+        #eaf5f0,
+        #f7faf8
+    );
+    border: 1px solid #d4e7de;
+    border-radius: 15px;
+}
+
+.trip-vehicle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--dd-green);
+    color: #ffffff;
+    font-size: 30px;
+}
+
+.upcoming-trip-route {
+    flex: 1;
+    min-width: 0;
+}
+
+.upcoming-trip-route h3 {
+    margin: 0 0 8px;
+    color: var(--dd-dark);
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.upcoming-trip-route h3 i {
+    margin: 0 5px;
+    color: var(--dd-green);
+    font-size: 14px;
+}
+
+.upcoming-trip-route p {
+    margin: 0;
+    color: var(--dd-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   UPCOMING TRIP DETAILS
+========================================== */
+
+.upcoming-trip-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.trip-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--dd-border);
+    border-radius: 12px;
+    background: #f7faf8;
+
+    transition:
+        background .4s ease,
+        border-color .4s ease;
+}
+
+.trip-detail-item:hover {
+    background: var(--dd-mint);
+    border-color: #b8d9ce;
+}
+
+.trip-detail-item > i {
+    flex-shrink: 0;
+    color: var(--dd-green);
+    font-size: 23px;
+}
+
+.trip-detail-item > div {
+    min-width: 0;
+}
+
+.trip-detail-item span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--dd-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.trip-detail-item strong {
+    display: block;
+    color: var(--dd-dark);
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   SEAT AVAILABILITY PROGRESS
+========================================== */
+
+.dd-seat-panel {
+    padding: 22px;
+    margin-bottom: 24px;
+    border: 1px solid var(--dd-border);
+    border-radius: 14px;
+    background: #f7faf8;
+}
+
+.dd-seat-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.dd-seat-heading strong {
+    color: var(--dd-dark);
+    font-size: 14px;
+}
+
+.dd-seat-heading span {
+    color: var(--dd-green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dd-seat-track {
+    width: 100%;
+    height: 11px;
+    overflow: hidden;
+    border-radius: 30px;
+    background: #dce9e3;
+}
+
+.dd-seat-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #087f68,
+        #49b89b
+    );
+    transition: width 2s cubic-bezier(.22,1,.36,1);
+}
+
+.dd-seat-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 13px;
+    color: var(--dd-muted);
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   PRIMARY BUTTON
+========================================== */
+
+.driver-primary-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 47px;
+    padding: 13px 20px;
+    border: 1px solid var(--dd-green);
+    border-radius: 11px;
+    background: var(--dd-green);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+
+    transition:
+        background .45s ease,
+        transform .45s ease,
+        box-shadow .45s ease;
+}
+
+.driver-primary-btn:hover {
+    background: var(--dd-hover);
+    border-color: var(--dd-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(8,127,104,.18);
+}
+
+
+/* ==========================================
+   STATUS BADGES
+========================================== */
+
+.driver-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.driver-status-badge.scheduled {
+    background: #eaf5f0;
+    color: #087f68;
+}
+
+.driver-status-badge.boarding {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.driver-status-badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.driver-status-badge.confirmed,
+.driver-status-badge.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.driver-status-badge.picked_up,
+.driver-status-badge.departed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.driver-status-badge.cancelled,
+.driver-status-badge.rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* ==========================================
+   RECENT PICKUP REQUESTS
+========================================== */
+
+.recent-request-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.recent-request-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid var(--dd-border);
+    border-radius: 13px;
+    background: #ffffff;
+
+    transition:
+        background .45s ease,
+        border-color .45s ease,
+        transform .45s ease;
+}
+
+.recent-request-item:hover {
+    background: #f7faf8;
+    border-color: #b8d9ce;
+    transform: translateX(3px);
+}
+
+.request-passenger-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 49px;
+    height: 49px;
+    border-radius: 14px;
+    background: var(--dd-mint);
+    color: var(--dd-green);
+    font-size: 22px;
+}
+
+.recent-request-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.recent-request-info h4 {
+    margin: 0 0 8px;
+    color: var(--dd-dark);
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.recent-request-info p {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 0 0 9px;
+    color: var(--dd-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.recent-request-info p i {
+    flex-shrink: 0;
+    color: var(--dd-green);
+}
+
+.recent-request-seats {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    color: var(--dd-green);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.recent-request-info small {
+    display: block;
+    color: var(--dd-muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.recent-request-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.recent-request-status small {
+    color: var(--dd-muted);
+    font-size: 11px;
+    text-align: right;
+}
+
+
+/* ==========================================
+   EMPTY STATES
+========================================== */
+
+.driver-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    padding: 35px 20px;
+    border: 1px dashed #d4e4dc;
+    border-radius: 15px;
+    background: #f7faf8;
+    text-align: center;
+}
+
+.driver-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin-bottom: 20px;
+    border-radius: 24px;
+    background: var(--dd-mint);
+    color: var(--dd-green);
+    font-size: 35px;
+}
+
+.driver-empty-state h3 {
+    margin: 0 0 12px;
+    color: var(--dd-dark);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.driver-empty-state p {
+    max-width: 380px;
+    margin: 0;
+    color: var(--dd-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   QUICK ACTIONS
+========================================== */
+
+.driver-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.driver-action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 27px 15px;
+    border: 1px solid var(--dd-border);
+    border-radius: 15px;
+    background: #f7faf8;
+    color: var(--dd-dark);
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background .5s ease,
+        border-color .5s ease,
+        transform .5s ease,
+        box-shadow .5s ease;
+}
+
+.driver-action-item > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: var(--dd-mint);
+    color: var(--dd-green);
+    font-size: 26px;
+    transition: transform .5s ease;
+}
+
+.driver-action-item span {
+    color: var(--dd-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.driver-action-item small {
+    color: var(--dd-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.driver-action-item:hover {
+    background: var(--dd-mint);
+    border-color: #a6d1c2;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(20,45,40,.07);
+}
+
+.driver-action-item:hover > i {
+    transform: scale(1.08);
+}
+
+.driver-dashboard a:focus-visible {
+    outline: 2px solid var(--dd-green);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes ddEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes ddVehicleFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+
+}
+
+@keyframes ddRoadMovement {
+
+    from {
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dashoffset: -180;
+    }
+
+}
+
+@keyframes ddOrbit {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@keyframes ddStatusPulse {
+
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(8,127,104,.2);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba(8,127,104,0);
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1400px) {
+
+    .driver-stat-card {
+        padding: 20px;
+    }
+
+    .driver-stat-info h2 {
+        font-size: 30px;
+    }
+
+    .driver-dashboard .driver-card {
+        padding: 23px;
+    }
+
+}
+
+@media (max-width: 1200px) {
+
+    .driver-dashboard .driver-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .upcoming-trip-details {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .driver-quick-actions {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .driver-dashboard .driver-welcome {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 28px;
+    }
+
+    .dd-banner-art {
+        max-width: 290px;
+    }
+
+    .availability-card {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .driver-dashboard .driver-welcome {
+        padding: 24px;
+        border-radius: 18px;
+    }
+
+    .driver-dashboard .driver-stats {
+        gap: 14px;
+    }
+
+    .driver-stat-card {
+        padding: 17px;
+    }
+
+    .driver-stat-info h2 {
+        font-size: 27px;
+    }
+
+    .driver-dashboard .driver-card {
+        padding: 19px;
+    }
+
+    .driver-card-heading h2 {
+        font-size: 17px;
+    }
+
+    .upcoming-trip-header {
+        flex-wrap: wrap;
+        padding: 17px;
+    }
+
+    .upcoming-trip-route h3 {
+        font-size: 16px;
+    }
+
+    .trip-detail-item {
+        padding: 14px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .driver-dashboard .driver-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .driver-dashboard .driver-welcome {
+        padding: 20px;
+    }
+
+    .driver-welcome h1 {
+        font-size: 25px;
+    }
+
+    .driver-card-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .upcoming-trip-details {
+        grid-template-columns: 1fr;
+    }
+
+    .recent-request-item {
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .recent-request-status {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .driver-action-item {
+        padding: 20px 10px;
+    }
+
+    .driver-action-item small {
+        display: none;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .driver-dashboard *,
+    .driver-dashboard *::before,
+    .driver-dashboard *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
