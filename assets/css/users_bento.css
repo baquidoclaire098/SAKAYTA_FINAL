@@ -1,0 +1,913 @@
+
+/* ==========================================
+   SAKAYTA — USER MANAGEMENT BENTO WORKSPACE
+   ========================================== */
+
+.users-page {
+    --ub-dark: #142D28;
+    --ub-primary: #087F68;
+    --ub-hover: #066653;
+    --ub-mint: #EAF5F0;
+    --ub-border: #DDE5E1;
+    --ub-muted: #64748B;
+    --ub-motion: 600ms cubic-bezier(.22, 1, .36, 1);
+
+    color: var(--ub-dark);
+    min-width: 0;
+    overflow-anchor: none;
+}
+
+
+/* PAGE HEADING */
+
+.users-page .users-heading {
+    margin-bottom: 28px;
+    animation: ubEntrance 1000ms ease backwards;
+}
+
+.users-page .users-heading h1 {
+    font-size: 32px;
+    color: var(--ub-dark);
+    letter-spacing: -1px;
+}
+
+.ub-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #087F68;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+
+/* ==========================================
+   BENTO STATISTICS GRID
+   ========================================== */
+
+.users-page .users-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(135px, auto);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.users-page .user-stat-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid var(--ub-border);
+    border-radius: 19px;
+    background: #FFFFFF;
+    overflow: hidden;
+
+    animation: ubEntrance 1100ms
+        cubic-bezier(.22, 1, .36, 1) backwards;
+
+    transition:
+        transform var(--ub-motion),
+        box-shadow var(--ub-motion),
+        border-color var(--ub-motion);
+}
+
+.users-page .user-stat-card h2 {
+    color: var(--ub-dark);
+    font-size: 32px;
+    font-weight: 750;
+    margin: 5px 0;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -1px;
+}
+
+.users-page .user-stat-card span {
+    color: var(--ub-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.users-page .user-stat-icon {
+    width: 43px;
+    height: 43px;
+    background: var(--ub-mint);
+    color: var(--ub-primary);
+    border-radius: 12px;
+    font-size: 20px;
+    transition: transform var(--ub-motion);
+}
+
+
+/* MAIN COMMUNITY CARD */
+
+.users-page .ub-community {
+    grid-column: span 2;
+    grid-row: span 2;
+    min-height: 300px;
+    padding: 35px;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            circle at 85% 45%,
+            rgba(128, 185, 165, .20),
+            transparent 50%
+        ),
+        linear-gradient(135deg, #142D28, #245649);
+    border: none;
+}
+
+.ub-community-content {
+    position: relative;
+    width: 57%;
+    z-index: 2;
+}
+
+.ub-community-label {
+    display: block;
+    color: #A4DEC8 !important;
+    font-size: 10px !important;
+    letter-spacing: 1.7px;
+    font-weight: 700 !important;
+}
+
+.users-page .ub-community h2 {
+    color: #FFFFFF;
+    font-size: 70px;
+    margin: 15px 0;
+    line-height: 1;
+    letter-spacing: -4px;
+}
+
+.ub-community-title {
+    color: #FFFFFF;
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+.ub-community-description {
+    color: #B7D2C7;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* COMMUNITY ILLUSTRATION */
+
+.ub-community-art {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    width: 43%;
+    max-width: 290px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 1;
+
+    animation: ubArtEntrance 1800ms
+        ease backwards;
+}
+
+.ub-community-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ub-person-one {
+    animation: ubFloat 5s ease-in-out 1;
+}
+
+.ub-person-two {
+    animation: ubFloat 5s ease-in-out 1;
+    animation-delay: 250ms;
+}
+
+.ub-person-three {
+    animation: ubFloat 5s ease-in-out 1;
+    animation-delay: 500ms;
+}
+
+.ub-connection {
+    animation: ubConnection 5s linear 1;
+}
+
+
+/* INDIVIDUAL STATISTICS */
+
+.users-page .ub-active {
+    background: #E1EFE7;
+    border-color: #D2E5DA;
+    animation-delay: 150ms;
+}
+
+.users-page .ub-inactive {
+    animation-delay: 250ms;
+}
+
+.users-page .ub-passenger {
+    animation-delay: 350ms;
+}
+
+.users-page .ub-driver {
+    animation-delay: 450ms;
+}
+
+.users-page .ub-pending {
+    background: #FFF4DF;
+    border-color: #F1E1BE;
+    animation-delay: 550ms;
+}
+
+.users-page .ub-pending h2,
+.users-page .ub-pending span {
+    color: #92400E;
+}
+
+.users-page .ub-pending .user-stat-icon {
+    background: #FCE8BE;
+    color: #A16207;
+}
+
+.users-page .ub-inactive .user-stat-icon {
+    background: #F1F5F9;
+    color: #64748B;
+}
+
+
+/* PROGRESS BARS */
+
+.ub-progress {
+    width: 100%;
+    height: 6px;
+    border-radius: 20px;
+    background: #EAF5F0;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.ub-progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        #087F68,
+        #80B9A5
+    );
+
+    transition: width 1800ms
+        cubic-bezier(.22, 1, .36, 1);
+}
+
+
+/* ==========================================
+   ACCOUNT DIRECTORY
+   ========================================== */
+
+.users-page > .admin-card {
+    padding: 25px;
+    border: 1px solid var(--ub-border);
+    border-radius: 20px;
+    background: #FFFFFF;
+
+    animation: ubEntrance 1200ms
+        ease backwards;
+
+    animation-delay: 350ms;
+}
+
+.users-page .admin-card-header h2 {
+    color: var(--ub-dark);
+    font-size: 21px;
+}
+
+.ub-directory-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ub-view-toggle {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    background: #F5F7F6;
+    border: 1px solid var(--ub-border);
+    border-radius: 10px;
+}
+
+.ub-view-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 36px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ub-muted);
+    cursor: pointer;
+    font-size: 17px;
+
+    transition:
+        background var(--ub-motion),
+        color var(--ub-motion);
+}
+
+.ub-view-btn.active {
+    background: #087F68;
+    color: #FFFFFF;
+}
+
+
+/* ==========================================
+   ROLE FILTER TABS
+   ========================================== */
+
+.ub-role-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.ub-role-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 18px;
+    background: #F5F7F6;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    color: #64748B;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background var(--ub-motion),
+        color var(--ub-motion);
+}
+
+.ub-role-tab:hover {
+    background: #EAF5F0;
+    color: #087F68;
+}
+
+.ub-role-tab.active {
+    background: #142D28;
+    color: #FFFFFF;
+}
+
+.users-page #roleFilter.ub-filter-hidden {
+    display: none;
+}
+
+
+/* ==========================================
+   SEARCH AND FILTERS
+   ========================================== */
+
+.users-page .user-search {
+    min-height: 49px;
+    border-color: var(--ub-border);
+    border-radius: 11px;
+    transition: box-shadow var(--ub-motion);
+}
+
+.users-page .user-search:focus-within {
+    border-color: var(--ub-primary);
+    box-shadow: 0 0 0 4px rgba(8, 127, 104, .08);
+}
+
+.users-page .user-search input {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+.users-page .user-filters select {
+    min-height: 49px;
+    border-color: var(--ub-border);
+    border-radius: 11px;
+}
+
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.users-page .user-secondary,
+.users-page .user-icon-btn,
+.user-modal .user-secondary {
+    color: #087F68;
+    border-color: #DDE5E1;
+    border-radius: 9px;
+    transition: all 500ms ease;
+}
+
+.users-page .user-secondary:hover,
+.users-page .user-icon-btn:hover,
+.user-modal .user-secondary:hover {
+    background: #EAF5F0;
+}
+
+.users-page .user-icon-btn.deactivate {
+    color: #B91C1C;
+}
+
+.users-page .user-icon-btn.deactivate:hover {
+    background: #FEE2E2;
+}
+
+.user-modal .user-primary {
+    background: #087F68;
+    border-color: #087F68;
+    border-radius: 9px;
+    transition: all 500ms ease;
+}
+
+.user-modal .user-primary:not(:disabled):hover {
+    background: #066653;
+}
+
+
+/* ==========================================
+   GRID VIEW
+   ========================================== */
+
+.users-page.ub-grid-view .admin-table-wrapper {
+    overflow: visible;
+    border: none;
+}
+
+.users-page.ub-grid-view .users-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+}
+
+.users-page.ub-grid-view .users-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.users-page.ub-grid-view #userRows {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.users-page.ub-grid-view #userRows tr {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--ub-border);
+    border-radius: 17px;
+    background: #FFFFFF;
+
+    animation: ubEntrance 1000ms
+        cubic-bezier(.22, 1, .36, 1) backwards;
+
+    animation-delay: var(--ub-card-delay, 0ms);
+
+    transition:
+        transform var(--ub-motion),
+        box-shadow var(--ub-motion),
+        border-color var(--ub-motion);
+}
+
+.users-page.ub-grid-view #userRows td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.users-page.ub-grid-view #userRows td:nth-child(1) {
+    text-align: left;
+    color: #94A3B8;
+    font-size: 10px;
+}
+
+.users-page.ub-grid-view .user-table-person {
+    flex-direction: column;
+    gap: 12px;
+}
+
+.users-page.ub-grid-view .user-table-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.users-page .user-table-avatar {
+    background: #EAF5F0;
+    color: #087F68;
+    font-weight: 700;
+    transition: transform var(--ub-motion);
+}
+
+.users-page .user-table-avatar.passenger {
+    background: #EAF0F8;
+    color: #426C9A;
+}
+
+.users-page .user-table-avatar.driver {
+    background: #EAF5F0;
+    color: #087F68;
+}
+
+.users-page .user-table-avatar.admin {
+    background: #F0EAF8;
+    color: #785AA6;
+}
+
+.users-page.ub-grid-view .user-table-info {
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.users-page.ub-grid-view .user-table-info strong {
+    color: var(--ub-dark);
+    font-size: 16px;
+}
+
+.users-page.ub-grid-view .user-table-info small {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.users-page.ub-grid-view #userRows td:nth-child(3),
+.users-page.ub-grid-view #userRows td:nth-child(5) {
+    font-size: 11px;
+    color: #64748B;
+}
+
+.users-page.ub-grid-view #userRows td:nth-child(5)::before {
+    content: "Joined: ";
+}
+
+.users-page.ub-grid-view #userRows td:nth-child(7) {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #E8EEEA;
+}
+
+.users-page.ub-grid-view .user-icon-btn {
+    min-height: 36px;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   LIST VIEW
+   ========================================== */
+
+.users-page:not(.ub-grid-view) .users-table {
+    min-width: 950px;
+}
+
+.users-page:not(.ub-grid-view) .users-table thead th {
+    background: #F5F7F6;
+    color: #64748B;
+    font-size: 11px;
+    letter-spacing: .3px;
+}
+
+.users-page:not(.ub-grid-view) .users-table td {
+    padding: 17px 14px;
+    transition: background 450ms ease;
+}
+
+.users-page:not(.ub-grid-view) .users-table tr:hover td {
+    background: #F5FAF7;
+}
+
+.users-page .user-role {
+    border-radius: 20px;
+    background: #EAF0F8;
+    color: #426C9A;
+    padding: 6px 12px;
+}
+
+.users-page .user-role.driver {
+    background: #EAF5F0;
+    color: #087F68;
+}
+
+.users-page .user-role.admin {
+    background: #F0EAF8;
+    color: #785AA6;
+}
+
+
+/* ACCOUNT STATUS */
+
+.users-page .admin-status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.users-page .admin-status.active {
+    background: #EAF5F0;
+    color: #166534;
+}
+
+.users-page .admin-status.pending {
+    background: #FFF4DF;
+    color: #92400E;
+}
+
+.users-page .admin-status.inactive {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+
+/* ==========================================
+   MODERN MODALS
+   ========================================== */
+
+.user-modal {
+    padding: 30px;
+    border-radius: 22px;
+    color: #142D28;
+    box-shadow: 0 25px 70px rgba(20, 45, 40, .20);
+}
+
+.user-modal[open] {
+    animation: ubModal 650ms
+        cubic-bezier(.22, 1, .36, 1) backwards;
+}
+
+.user-modal::backdrop {
+    background: rgba(20, 45, 40, .55);
+    backdrop-filter: blur(4px);
+}
+
+.user-modal h2,
+.user-modal h3 {
+    color: #142D28;
+}
+
+.user-modal .user-detail-grid {
+    background: #F5F9F7;
+    border-color: #DDE5E1;
+    border-radius: 13px;
+}
+
+.user-modal .authorization-card {
+    border-color: #DDE5E1;
+    border-radius: 12px;
+}
+
+.user-modal .authorization-card a {
+    color: #087F68;
+}
+
+.user-modal .user-modal-icon {
+    width: 76px;
+    height: 76px;
+    background: #EAF5F0;
+    color: #087F68;
+    border-radius: 23px;
+}
+
+.user-modal .user-form-group textarea {
+    border-color: #DDE5E1;
+    border-radius: 10px;
+}
+
+.user-modal .user-form-group textarea:focus {
+    border-color: #087F68;
+    box-shadow: 0 0 0 4px rgba(8, 127, 104, .08);
+}
+
+.user-modal #confirmStatus.danger {
+    background: #B91C1C;
+    border-color: #B91C1C;
+}
+
+.user-modal #confirmStatus.danger:hover {
+    background: #991B1B;
+}
+
+
+/* ==========================================
+   EMPTY STATE
+   ========================================== */
+
+.users-page .user-empty {
+    padding: 60px 20px;
+    background: #F8FAF9;
+    border: 1px dashed #C8D9D0;
+    border-radius: 15px;
+}
+
+.users-page .user-empty i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    background: #EAF5F0;
+    color: #087F68;
+    border-radius: 23px;
+}
+
+.users-page .user-table-footer {
+    padding-top: 22px;
+}
+
+.users-page [hidden],
+.user-modal [hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   SMOOTH ANIMATIONS
+   ========================================== */
+
+@keyframes ubEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ubArtEntrance {
+    from {
+        opacity: 0;
+        transform: translate(25px, -50%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0, -50%);
+    }
+}
+
+@keyframes ubFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes ubConnection {
+    from {
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dashoffset: -80;
+    }
+}
+
+@keyframes ubModal {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* HOVER EFFECTS */
+
+@media (hover: hover) {
+
+    .users-page .user-stat-card:hover,
+    .users-page.ub-grid-view #userRows tr:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(20, 45, 40, .09);
+    }
+
+    .users-page .user-stat-card:hover .user-stat-icon,
+    .users-page.ub-grid-view #userRows tr:hover
+    .user-table-avatar {
+        transform: scale(1.08);
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 1250px) {
+
+    .users-page.ub-grid-view #userRows {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .users-page .users-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .users-page .ub-community {
+        grid-column: span 2;
+        grid-row: span 1;
+        min-height: 280px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .users-page .users-stats,
+    .users-page.ub-grid-view #userRows {
+        grid-template-columns: 1fr;
+    }
+
+    .users-page .ub-community {
+        grid-column: span 1;
+        padding: 25px;
+    }
+
+    .ub-community-content {
+        width: 100%;
+    }
+
+    .ub-community-art {
+        display: none;
+    }
+
+    .users-page > .admin-card {
+        padding: 17px;
+    }
+
+    .users-page .admin-card-header {
+        flex-wrap: wrap;
+    }
+
+}
+
+.users-page button:focus-visible,
+.user-modal button:focus-visible {
+    outline: 3px solid #087F68;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .users-page *,
+    .users-page *::before,
+    .users-page *::after,
+    .user-modal[open] {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
