@@ -1,0 +1,1100 @@
+/* ==========================================
+   SAKAYTA - DRIVER ACCOUNT CENTER
+   EMERALD & CHARCOAL THEME
+========================================== */
+
+.driver-profile-page {
+    --dp-navy: #142D28;
+    --dp-blue: #087F68;
+    --dp-hover: #066653;
+    --dp-mint: #EAF5F0;
+    --dp-bg: #F5F7F6;
+    --dp-border: #DDE5E1;
+    --dp-muted: #64748B;
+    --dp-text: #1E293B;
+
+    min-width: 0;
+    padding: 28px;
+    color: var(--dp-text);
+}
+
+.driver-profile-page * {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   ANIMATED PROFILE BANNER
+========================================== */
+
+.dp-account-banner {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 275px;
+    padding: 36px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(
+        120deg,
+        #142D28,
+        #16483C,
+        #087F68
+    );
+    background-size: 180% 180%;
+    color: #FFFFFF;
+    box-shadow: 0 12px 35px rgba(20,45,40,.12);
+
+    animation:
+        dpEntrance 1.2s ease both,
+        dpGradient 15s ease infinite;
+}
+
+.dp-account-content {
+    position: relative;
+    z-index: 2;
+    max-width: 60%;
+}
+
+.dp-account-label {
+    display: block;
+    margin-bottom: 18px;
+    color: #A7F3D0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.dp-account-banner h1 {
+    margin: 0 0 15px;
+    color: #FFFFFF;
+    font-size: clamp(27px,3vw,38px);
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.dp-account-banner p {
+    max-width: 480px;
+    margin: 0;
+    color: #C8E1D9;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.dp-account-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 11px 15px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+    background: rgba(255,255,255,.08);
+    color: #D1FAE5;
+    font-size: 12px;
+}
+
+.dp-account-art {
+    position: absolute;
+    top: 50%;
+    right: 30px;
+    width: 35%;
+    max-width: 350px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.dp-account-art svg {
+    display: block;
+    width: 100%;
+}
+
+.dp-art-id {
+    animation: dpFloat 6s ease-in-out infinite;
+}
+
+.dp-art-shield {
+    animation: dpFloat 5s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.driver-profile-page .profile-heading {
+    margin-bottom: 25px;
+}
+
+.driver-profile-page .profile-heading h1 {
+    margin: 0 0 8px;
+    color: var(--dp-navy);
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.driver-profile-page .profile-heading p {
+    margin: 0;
+    color: var(--dp-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   VERTICAL CARD LAYOUT
+========================================== */
+
+.driver-profile-page .profile-layout,
+.driver-profile-page .profile-sidebar,
+.driver-profile-page .profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+.driver-profile-page .profile-card {
+    width: 100%;
+    min-width: 0;
+    padding: 28px;
+    background: #FFFFFF;
+    border: 1px solid var(--dp-border);
+    border-radius: 20px;
+    box-shadow: 0 5px 22px rgba(20,45,40,.04);
+    animation: dpEntrance 1.2s ease both;
+    transition: box-shadow .5s ease;
+}
+
+.driver-profile-page .profile-card:hover {
+    box-shadow: 0 10px 30px rgba(20,45,40,.07);
+}
+
+.driver-profile-page .profile-main
+.profile-card:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.driver-profile-page .profile-main
+.profile-card:nth-child(3) {
+    animation-delay: .24s;
+}
+
+.driver-profile-page .profile-main
+.profile-card:nth-child(4) {
+    animation-delay: .36s;
+}
+
+/* ==========================================
+   PROFILE SUMMARY AND COVER
+========================================== */
+
+.driver-profile-page .profile-summary-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: 75px;
+    text-align: center;
+}
+
+.driver-profile-page .profile-summary-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 155px;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            rgba(255,255,255,.13) 0,
+            rgba(255,255,255,.13) 65px,
+            transparent 66px
+        ),
+        radial-gradient(
+            circle at 90% 0%,
+            transparent 95px,
+            rgba(255,255,255,.10) 96px,
+            rgba(255,255,255,.10) 97px,
+            transparent 98px
+        ),
+        linear-gradient(
+            120deg,
+            #142D28,
+            #087F68,
+            #49B89B
+        );
+
+    background-size: 100% 100%, 100% 100%, 180% 180%;
+    animation: dpCoverGradient 12s ease infinite;
+}
+
+/* ==========================================
+   PROFILE AVATAR
+========================================== */
+
+.driver-profile-page .profile-avatar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 20px;
+    background: var(--dp-mint);
+    border: 6px solid #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(20,45,40,.15);
+    overflow: visible;
+    animation: dpAvatarEntrance 1.5s ease both;
+}
+
+.driver-profile-page #profileImagePreview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.driver-profile-page #profileDefaultIcon {
+    color: var(--dp-blue);
+    font-size: 62px;
+    line-height: 1;
+}
+
+/* CAMERA BUTTON */
+
+.driver-profile-page .change-photo-btn {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    background: var(--dp-blue);
+    color: #FFFFFF;
+    border: 4px solid #FFFFFF;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2;
+    transition: .45s ease;
+}
+
+.driver-profile-page .change-photo-btn i {
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+.driver-profile-page .change-photo-btn:hover {
+    background: var(--dp-hover);
+    transform: scale(1.08);
+}
+
+/* PROFILE NAME */
+
+.driver-profile-page #profileDisplayName {
+    margin: 0 0 8px;
+    color: var(--dp-navy);
+    font-size: 26px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.driver-profile-page .profile-role {
+    margin: 0 0 13px;
+    color: var(--dp-muted);
+    font-size: 14px;
+}
+
+/* ==========================================
+   STATUS BADGES
+========================================== */
+
+.driver-profile-page .driver-profile-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 7px;
+    max-width: 100%;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.driver-profile-page .driver-profile-badge.approved {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.driver-profile-page .driver-profile-badge.pending {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.driver-profile-page .driver-profile-badge.expired {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.driver-profile-page .driver-profile-badge.unavailable {
+    background: #E2E8F0;
+    color: #475569;
+}
+
+.driver-profile-page .profile-summary-card
+.driver-profile-badge {
+    margin-bottom: 16px;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.driver-profile-page .driver-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 45px;
+    padding: 12px 19px;
+    background: var(--dp-blue);
+    color: #FFFFFF;
+    border: 1px solid var(--dp-blue);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .45s ease;
+}
+
+.driver-profile-page .driver-profile-btn:not(:disabled):hover {
+    background: var(--dp-hover);
+    border-color: var(--dp-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(8,127,104,.15);
+}
+
+.driver-profile-page .driver-profile-btn.secondary {
+    background: #FFFFFF;
+    border-color: var(--dp-border);
+    color: var(--dp-blue);
+}
+
+.driver-profile-page .driver-profile-btn.secondary:not(:disabled):hover {
+    background: var(--dp-mint);
+    border-color: var(--dp-blue);
+}
+
+.driver-profile-page .driver-profile-btn.danger {
+    background: #FFFFFF;
+    border-color: #FECACA;
+    color: #B91C1C;
+}
+
+.driver-profile-page .driver-profile-btn.danger:not(:disabled):hover {
+    background: #FEE2E2;
+    border-color: #FCA5A5;
+}
+
+.driver-profile-page button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   PHOTO ACTIONS
+========================================== */
+
+.driver-profile-page .profile-photo-actions {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.driver-profile-page .profile-photo-actions button {
+    width: auto;
+    margin: 0;
+}
+
+.driver-profile-page .driver-profile-hint {
+    display: block;
+    margin-top: 9px;
+    color: var(--dp-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.driver-profile-page .profile-summary-card
+.driver-profile-hint {
+    margin: 14px 0 0;
+}
+
+/* ==========================================
+   ACCOUNT INFORMATION
+========================================== */
+
+.driver-profile-page .profile-account-info {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid var(--dp-border);
+    text-align: left;
+}
+
+.driver-profile-page .profile-account-info > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding: 18px;
+    background: var(--dp-bg);
+    border: 1px solid var(--dp-border);
+    border-radius: 12px;
+}
+
+.driver-profile-page .profile-account-info > div:last-child {
+    grid-column: 1 / -1;
+}
+
+.driver-profile-page .profile-account-info span {
+    color: var(--dp-muted);
+    font-size: 12px;
+}
+
+.driver-profile-page .profile-account-info strong {
+    color: var(--dp-navy);
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   CARD HEADERS
+========================================== */
+
+.driver-profile-page .profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 25px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--dp-border);
+}
+
+.driver-profile-page .profile-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    background: var(--dp-mint);
+    color: var(--dp-blue);
+    border-radius: 15px;
+    font-size: 25px;
+    transition: .5s ease;
+}
+
+.driver-profile-page .profile-card:hover
+.profile-card-icon {
+    background: var(--dp-blue);
+    color: #FFFFFF;
+}
+
+.driver-profile-page .profile-card-header h2 {
+    margin: 0 0 7px;
+    color: var(--dp-navy);
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.driver-profile-page .profile-card-header p {
+    margin: 0;
+    color: var(--dp-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   TWO-COLUMN FORM GRID
+========================================== */
+
+.driver-profile-page .driver-profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 22px;
+}
+
+.driver-profile-page .profile-form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    min-width: 0;
+    margin: 0;
+}
+
+.driver-profile-page .profile-form-group label {
+    display: block;
+    margin: 0;
+    color: var(--dp-text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* INPUT FIELDS */
+
+.driver-profile-page .profile-form-group input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 12px 15px;
+    background: #FFFFFF;
+    border: 1px solid var(--dp-border);
+    border-radius: 10px;
+    color: var(--dp-text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition:
+        border-color .4s ease,
+        box-shadow .4s ease;
+}
+
+.driver-profile-page .profile-form-group input:focus {
+    border-color: var(--dp-blue);
+    box-shadow: 0 0 0 4px rgba(8,127,104,.08);
+}
+
+.driver-profile-page .profile-form-group input[readonly] {
+    background: var(--dp-bg);
+    color: var(--dp-muted);
+    cursor: default;
+}
+
+.driver-profile-page .profile-form-group input[readonly]:focus {
+    border-color: var(--dp-border);
+    box-shadow: none;
+}
+
+.driver-profile-page .profile-form-group input::placeholder {
+    color: #94A3B8;
+}
+
+/* ACCOUNT STATUS FULL WIDTH */
+
+.driver-profile-page #personalInfoForm
+.driver-profile-form-grid > div:last-child {
+    grid-column: 1 / -1;
+}
+
+/* ==========================================
+   FORM ACTIONS
+========================================== */
+
+.driver-profile-page .driver-profile-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid var(--dp-border);
+}
+
+/* ==========================================
+   DRIVER INFORMATION NOTICE
+========================================== */
+
+.driver-profile-page .driver-profile-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 23px 0 18px;
+    padding: 18px;
+    background: var(--dp-mint);
+    color: var(--dp-blue);
+    border: 1px solid #CFE5DA;
+    border-radius: 12px;
+}
+
+.driver-profile-page .driver-profile-notice i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 19px;
+}
+
+.driver-profile-page .driver-profile-notice p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.driver-profile-page .driver-profile-notice.warning {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #92400E;
+}
+
+/* ==========================================
+   AUTHORIZED VEHICLES
+========================================== */
+
+.driver-profile-page .driver-vehicle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.driver-profile-page .driver-vehicle-card {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid var(--dp-border);
+    border-radius: 16px;
+    transition: .5s ease;
+}
+
+.driver-profile-page .driver-vehicle-card:hover {
+    border-color: #B8D9CE;
+    box-shadow: 0 8px 22px rgba(20,45,40,.07);
+}
+
+.driver-profile-page .driver-vehicle-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 20px;
+    background: var(--dp-mint);
+    border: 1px solid #D4E7DE;
+    border-radius: 12px;
+}
+
+.driver-profile-page .driver-vehicle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    background: var(--dp-blue);
+    color: #FFFFFF;
+    border-radius: 15px;
+    font-size: 29px;
+}
+
+.driver-profile-page .driver-vehicle-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.driver-profile-page .driver-vehicle-name h3 {
+    margin: 0 0 7px;
+    color: var(--dp-navy);
+    font-size: 18px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.driver-profile-page .driver-vehicle-name p {
+    margin: 0;
+    color: var(--dp-muted);
+    font-size: 13px;
+}
+
+.driver-profile-page .driver-vehicle-header
+.driver-profile-badge {
+    align-self: center;
+}
+
+/* VEHICLE DETAILS */
+
+.driver-profile-page .driver-vehicle-details {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+
+.driver-profile-page .driver-vehicle-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding: 17px;
+    background: var(--dp-bg);
+    border: 1px solid var(--dp-border);
+    border-radius: 11px;
+}
+
+.driver-profile-page .driver-vehicle-details span {
+    color: var(--dp-muted);
+    font-size: 12px;
+}
+
+.driver-profile-page .driver-vehicle-details strong {
+    color: var(--dp-navy);
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   EMPTY VEHICLE STATE
+========================================== */
+
+.driver-profile-page .driver-vehicle-empty {
+    padding: 45px 20px;
+    background: var(--dp-bg);
+    border: 1px dashed #B8D9CE;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.driver-profile-page .driver-vehicle-empty > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    background: var(--dp-mint);
+    color: var(--dp-blue);
+    border-radius: 24px;
+    font-size: 40px;
+}
+
+.driver-profile-page .driver-vehicle-empty h3 {
+    margin: 18px 0 9px;
+    color: var(--dp-navy);
+    font-size: 18px;
+}
+
+.driver-profile-page .driver-vehicle-empty p {
+    margin: 0;
+    color: var(--dp-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   CHANGE PASSWORD
+========================================== */
+
+.driver-profile-page #changePasswordForm {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 22px;
+}
+
+.driver-profile-page #changePasswordForm
+> .profile-form-group:first-of-type {
+    grid-column: 1 / -1;
+}
+
+.driver-profile-page #changePasswordForm
+> .driver-profile-form-grid,
+
+.driver-profile-page #changePasswordForm
+> .driver-profile-form-actions {
+    grid-column: 1 / -1;
+}
+
+.driver-profile-page #changePasswordForm
+.driver-profile-form-actions {
+    margin-top: 0;
+}
+
+/* PASSWORD INPUT WRAPPER */
+
+.driver-profile-page .driver-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.driver-profile-page .driver-password-wrapper input {
+    padding-right: 48px;
+}
+
+.driver-profile-page .profile-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    color: var(--dp-muted);
+    border: none;
+    border-radius: 7px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .4s ease;
+}
+
+.driver-profile-page .profile-password-toggle:hover {
+    color: var(--dp-blue);
+    background: var(--dp-mint);
+}
+
+/* ==========================================
+   RESPONSE MESSAGES
+========================================== */
+
+.driver-profile-page .profile-message {
+    margin-bottom: 22px;
+    padding: 16px 19px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+    animation: dpEntrance .6s ease both;
+}
+
+.driver-profile-page .profile-message.success {
+    background: #DCFCE7;
+    border-color: #BBF7D0;
+    color: #166534;
+}
+
+.driver-profile-page .profile-message.error {
+    background: #FEE2E2;
+    border-color: #FECACA;
+    color: #B91C1C;
+}
+
+.driver-profile-page .profile-message.info {
+    background: var(--dp-mint);
+    border-color: #CFE5DA;
+    color: var(--dp-blue);
+}
+
+/* HIDDEN ELEMENTS */
+
+.driver-profile-page [hidden] {
+    display: none !important;
+}
+
+/* ACCESSIBILITY */
+
+.driver-profile-page button:focus-visible,
+.driver-profile-page a:focus-visible {
+    outline: 3px solid #49B89B;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   SLOW ANIMATIONS
+========================================== */
+
+@keyframes dpEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes dpFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+
+}
+
+@keyframes dpGradient {
+
+    0%,100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+}
+
+@keyframes dpCoverGradient {
+
+    0%,100% {
+        background-position:
+            center,
+            center,
+            0% 50%;
+    }
+
+    50% {
+        background-position:
+            center,
+            center,
+            100% 50%;
+    }
+
+}
+
+@keyframes dpAvatarEntrance {
+
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .driver-profile-page {
+        padding: 22px;
+    }
+
+    .driver-profile-page .profile-card {
+        padding: 23px;
+    }
+
+    .driver-profile-page .profile-summary-card {
+        padding-top: 75px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .driver-profile-page {
+        padding: 18px;
+    }
+
+    .dp-account-banner {
+        min-height: 240px;
+        padding: 25px;
+    }
+
+    .dp-account-content {
+        max-width: 100%;
+    }
+
+    .dp-account-art {
+        display: none;
+    }
+
+    .driver-profile-page .profile-card {
+        padding: 20px;
+    }
+
+    .driver-profile-page .profile-summary-card {
+        padding-top: 75px;
+    }
+
+    .driver-profile-page .profile-card-header h2 {
+        font-size: 18px;
+    }
+
+    .driver-profile-page .driver-profile-form-grid,
+    .driver-profile-page #changePasswordForm {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .driver-profile-page {
+        padding: 14px;
+    }
+
+    .driver-profile-page .profile-card {
+        padding: 16px;
+    }
+
+    .driver-profile-page .profile-summary-card {
+        padding-top: 85px;
+    }
+
+    .driver-profile-page .profile-avatar {
+        width: 115px;
+        height: 115px;
+    }
+
+    .driver-profile-page #profileDefaultIcon {
+        font-size: 48px;
+    }
+
+    .driver-profile-page .profile-account-info,
+    .driver-profile-page .driver-vehicle-details {
+        grid-template-columns: 1fr;
+    }
+
+    .driver-profile-page .driver-profile-form-actions,
+    .driver-profile-page .profile-photo-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .driver-profile-page .driver-profile-form-actions button,
+    .driver-profile-page .profile-photo-actions button {
+        width: 100%;
+    }
+
+    .driver-profile-page .driver-vehicle-card {
+        padding: 14px;
+    }
+
+    .driver-profile-page .driver-vehicle-header {
+        padding: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .driver-profile-page *,
+    .driver-profile-page *::before,
+    .driver-profile-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
