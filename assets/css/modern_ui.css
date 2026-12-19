@@ -1,0 +1,952 @@
+
+/* ==========================================
+   SAKAYTA — MODERN UI
+   Emerald & Charcoal Theme
+   ========================================== */
+
+:root {
+    --navy: #142D28;
+    --navy-light: #087F68;
+    --white: #FFFFFF;
+    --background: #F5F7F6;
+    --border: #DDE5E1;
+    --text: #24352F;
+    --muted: #64748B;
+
+    --primary: #087F68;
+    --primary-dark: #066653;
+    --primary-light: #EAF5F0;
+
+    --sidebar-width: 260px;
+    --sidebar-collapsed: 78px;
+
+    --ui-shadow: 0 4px 18px rgba(20, 45, 40, 0.05);
+    --ui-shadow-hover: 0 10px 28px rgba(20, 45, 40, 0.10);
+
+    --ui-radius: 14px;
+    --ui-transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ==========================================
+   GLOBAL TYPOGRAPHY
+   ========================================== */
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: #C8EBDD;
+    color: #142D28;
+}
+
+
+/* ==========================================
+   CUSTOM SCROLLBAR
+   ========================================== */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C4D1CB;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9DB4A9;
+}
+
+
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+.dashboard-layout .sidebar {
+    background: linear-gradient(
+        165deg,
+        #142D28 0%,
+        #10231F 100%
+    );
+
+    border-right: 1px solid rgba(255,255,255,0.06);
+
+    transition: width 320ms
+        cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar .sidebar-logo {
+    min-height: 82px;
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: 0.8px;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+}
+
+.sidebar .sidebar-logo i {
+    color: #7DE0BE;
+    font-size: 29px;
+}
+
+.sidebar .sidebar-label {
+    color: #8CA9A0;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding-top: 28px;
+}
+
+.sidebar .sidebar-nav {
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+.sidebar .nav-link {
+    min-height: 48px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    color: #C9DAD3;
+    font-weight: 500;
+
+    transition:
+        background var(--ui-transition),
+        color var(--ui-transition),
+        box-shadow var(--ui-transition);
+}
+
+.sidebar .nav-link i {
+    transition: transform var(--ui-transition);
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(255,255,255,0.07);
+    color: #FFFFFF;
+}
+
+.sidebar .nav-link:hover i {
+    transform: translateX(2px);
+}
+
+.sidebar .nav-link.active {
+    background: #087F68;
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.sidebar .sidebar-bottom {
+    border-top: 1px solid rgba(255,255,255,0.09);
+    padding: 18px 14px;
+}
+
+.sidebar .logout-btn {
+    border-radius: 9px;
+    color: #C9DAD3;
+
+    transition:
+        background var(--ui-transition),
+        color var(--ui-transition);
+}
+
+.sidebar .logout-btn:hover {
+    background: rgba(255,255,255,0.08);
+    color: #FFFFFF;
+}
+
+
+/* ==========================================
+   TOPBAR
+   ========================================== */
+
+.dashboard-layout .topbar {
+    min-height: 82px;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(20,45,40,0.025);
+}
+
+.topbar .topbar-left h2 {
+    color: #142D28;
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+
+.topbar .sidebar-toggle,
+.topbar .notification-btn {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: #142D28;
+
+    transition:
+        background var(--ui-transition),
+        color var(--ui-transition);
+}
+
+.topbar .sidebar-toggle:hover,
+.topbar .notification-btn:hover {
+    background: #EAF5F0;
+    color: #087F68;
+}
+
+.topbar .notification-badge {
+    background: #DC2626;
+    border: 2px solid #FFFFFF;
+    min-width: 20px;
+    height: 20px;
+    top: 0;
+    right: 0;
+}
+
+
+/* ==========================================
+   TOPBAR PROFILE
+   ========================================== */
+
+.topbar .profile-toggle {
+    padding: 5px 8px;
+    border-radius: 12px;
+    transition: background var(--ui-transition);
+}
+
+.topbar .profile-toggle:hover {
+    background: #F0F5F2;
+}
+
+.topbar .profile-avatar {
+    width: 42px;
+    height: 42px;
+    background: #EAF5F0;
+    color: #087F68;
+    border: 2px solid #D4E9DF;
+}
+
+.topbar .profile-info strong {
+    color: #142D28;
+    font-weight: 650;
+}
+
+.topbar .dropdown-arrow {
+    transition: transform var(--ui-transition);
+}
+
+.topbar .profile-toggle[aria-expanded="true"]
+.dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* ==========================================
+   ANIMATED PROFILE DROPDOWN
+   ========================================== */
+
+.topbar .profile-dropdown {
+    display: block;
+    width: 200px;
+    border: 1px solid #DDE5E1;
+    border-radius: 12px;
+    padding: 5px;
+    background: #FFFFFF;
+    box-shadow: 0 12px 35px rgba(20,45,40,0.12);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top right;
+
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease,
+        visibility 200ms ease;
+}
+
+.topbar .profile-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.topbar .profile-dropdown a,
+.topbar .profile-dropdown button {
+    border-radius: 8px;
+    padding: 12px 14px;
+
+    transition:
+        background var(--ui-transition),
+        color var(--ui-transition);
+}
+
+.topbar .profile-dropdown a:hover,
+.topbar .profile-dropdown button:hover {
+    background: #EAF5F0;
+    color: #087F68;
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+   ========================================== */
+
+.dashboard-layout .main-content {
+    padding: 28px;
+}
+
+.main-content .welcome-section {
+    margin-bottom: 28px;
+}
+
+.main-content .welcome-section h1 {
+    color: #142D28;
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
+
+.main-content .welcome-section p {
+    color: #64748B;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   PAGE ENTRANCE ANIMATION
+   ========================================== */
+
+@keyframes sakaytaFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-content .welcome-section,
+.main-content .stats-grid,
+.main-content .trip-search-card,
+.main-content .content-card {
+    animation: sakaytaFadeUp 350ms ease backwards;
+}
+
+.main-content .stats-grid {
+    animation-delay: 50ms;
+}
+
+.main-content .trip-search-card {
+    animation-delay: 100ms;
+}
+
+.main-content .content-card {
+    animation-delay: 150ms;
+}
+
+
+/* ==========================================
+   STATISTIC CARDS
+   ========================================== */
+
+.main-content .stats-grid {
+    gap: 20px;
+}
+
+.main-content .stat-card {
+    background: #FFFFFF;
+    border: 1px solid #DDE5E1;
+    border-radius: var(--ui-radius);
+    padding: 22px;
+    min-height: 120px;
+    box-shadow: var(--ui-shadow);
+
+    transition:
+        transform var(--ui-transition),
+        box-shadow var(--ui-transition),
+        border-color var(--ui-transition);
+}
+
+.main-content .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #A8D4C3;
+    box-shadow: var(--ui-shadow-hover);
+}
+
+.main-content .stat-info p {
+    font-size: 12px;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.main-content .stat-info h2 {
+    color: #142D28;
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.main-content .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+}
+
+.main-content .stat-icon.blue {
+    background: #EAF5F0;
+    color: #087F68;
+}
+
+.main-content .stat-icon.green {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.main-content .stat-icon.orange {
+    background: #FFF3E0;
+    color: #B45309;
+}
+
+.main-content .stat-icon.purple {
+    background: #F0EAF9;
+    color: #7C3AED;
+}
+
+
+/* ==========================================
+   QUICK TRIP SEARCH
+   ========================================== */
+
+.main-content .trip-search-card {
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(66,190,149,0.18),
+            transparent 60%
+        ),
+        linear-gradient(
+            120deg,
+            #142D28,
+            #17483D
+        );
+
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 8px 24px rgba(20,45,40,0.12);
+}
+
+.trip-search-card .search-heading h2 {
+    color: #FFFFFF;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.trip-search-card .search-heading p {
+    color: #C4DDD3;
+}
+
+.trip-search-card .search-field label {
+    color: #E4F1EB;
+    font-weight: 500;
+}
+
+.trip-search-card .search-field input,
+.trip-search-card .search-field select {
+    height: 46px;
+    border-radius: 9px;
+    border: 1px solid #DDE5E1;
+    background: #FFFFFF;
+
+    transition:
+        border-color var(--ui-transition),
+        box-shadow var(--ui-transition);
+}
+
+.trip-search-card .search-field input:focus,
+.trip-search-card .search-field select:focus {
+    outline: none;
+    border-color: #54B99B;
+    box-shadow: 0 0 0 3px rgba(84,185,155,0.25);
+}
+
+.trip-search-card .search-btn {
+    height: 46px;
+    border-radius: 9px;
+    background: #087F68;
+    color: #FFFFFF;
+    font-weight: 650;
+
+    transition:
+        background var(--ui-transition),
+        transform var(--ui-transition),
+        box-shadow var(--ui-transition);
+}
+
+.trip-search-card .search-btn:hover {
+    background: #066653;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   CONTENT CARDS
+   ========================================== */
+
+.main-content .content-card {
+    background: #FFFFFF;
+    border: 1px solid #DDE5E1;
+    border-radius: var(--ui-radius);
+    box-shadow: var(--ui-shadow);
+}
+
+.main-content .card-header {
+    padding: 24px;
+    border-bottom: 1px solid #E6ECE8;
+}
+
+.main-content .card-header h2 {
+    color: #142D28;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.main-content .view-all {
+    color: #087F68;
+    transition: color var(--ui-transition);
+}
+
+.main-content .view-all:hover {
+    color: #066653;
+}
+
+
+/* ==========================================
+   BUTTON MICRO-INTERACTIONS
+   ========================================== */
+
+.main-content .primary-btn {
+    background: #087F68;
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-weight: 600;
+
+    transition:
+        background var(--ui-transition),
+        transform var(--ui-transition),
+        box-shadow var(--ui-transition);
+}
+
+.main-content .primary-btn:hover {
+    background: #066653;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(8,127,104,0.18);
+}
+
+.main-content .primary-btn:active,
+.main-content .search-btn:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   FORM FOCUS
+   ========================================== */
+
+.main-content input:not([type="checkbox"])
+:not([type="radio"])
+:not([type="range"])
+:not([type="file"]),
+
+.main-content select,
+.main-content textarea {
+    transition:
+        border-color var(--ui-transition),
+        box-shadow var(--ui-transition);
+}
+
+.main-content input:not([type="checkbox"])
+:not([type="radio"])
+:not([type="range"])
+:not([type="file"]):focus,
+
+.main-content select:focus,
+.main-content textarea:focus {
+    border-color: #087F68;
+    box-shadow: 0 0 0 3px rgba(8,127,104,0.10);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #087F68;
+    outline-offset: 3px;
+}
+
+.sidebar a:focus-visible,
+.sidebar button:focus-visible {
+    outline-color: #7DE0BE;
+}
+
+
+/* ==========================================
+   EMPTY STATES
+   ========================================== */
+
+.main-content .empty-state {
+    padding: 45px 20px;
+}
+
+.main-content .empty-icon {
+    width: 70px;
+    height: 70px;
+    background: #EAF5F0;
+    color: #087F68;
+    border-radius: 20px;
+}
+
+.main-content .empty-state h3 {
+    color: #142D28;
+    font-weight: 650;
+}
+
+
+/* ==========================================
+   DATA TABLES
+   ========================================== */
+
+.main-content .data-table th {
+    background: #F5F8F6;
+    color: #64748B;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.3px;
+}
+
+.main-content .data-table td {
+    border-bottom: 1px solid #E6ECE8;
+}
+
+.main-content .data-table tbody tr {
+    transition: background var(--ui-transition);
+}
+
+.main-content .data-table tbody tr:hover {
+    background: #F2F8F5;
+}
+
+
+/* ==========================================
+   STATUS BADGES
+   ========================================== */
+
+.main-content .status-badge {
+    border-radius: 20px;
+    font-weight: 600;
+    padding: 6px 11px;
+}
+
+.main-content .status-badge.confirmed,
+.main-content .status-badge.completed {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.main-content .status-badge.pending {
+    background: #FFF3CD;
+    color: #92400E;
+}
+
+.main-content .status-badge.cancelled,
+.main-content .status-badge.rejected {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+
+/* ==========================================
+   DIALOG ANIMATION
+   ========================================== */
+
+@keyframes sakaytaModalIn {
+    from {
+        opacity: 0;
+        scale: 0.98;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+dialog[open] {
+    animation: sakaytaModalIn 220ms ease;
+}
+
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.dashboard-layout .dashboard-footer {
+    background: #FFFFFF;
+    border-top: 1px solid #DDE5E1;
+    color: #64748B;
+    padding: 20px 28px;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 1250px) {
+
+    .main-content .stat-card {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .dashboard-layout .main-content {
+        padding: 16px;
+    }
+
+    .dashboard-layout .topbar {
+        min-height: 70px;
+        padding: 10px 14px;
+    }
+
+    .main-content .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .main-content .trip-search-card {
+        padding: 22px;
+    }
+
+    .main-content .stats-grid {
+        gap: 12px;
+    }
+
+    .main-content .stat-card {
+        padding: 16px;
+    }
+
+    .main-content .stat-info h2 {
+        font-size: 26px;
+    }
+
+    .topbar .profile-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .topbar .profile-dropdown {
+        width: 180px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .topbar .topbar-left h2 {
+        font-size: 15px;
+    }
+
+    .main-content .card-header {
+        padding: 18px;
+    }
+
+    .main-content .trip-search-card {
+        padding: 18px;
+    }
+
+    .main-content .welcome-section h1 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* ==========================================
+   TOUCH DEVICE SUPPORT
+   ========================================== */
+
+@media (hover: none) {
+
+    .main-content .stat-card:hover,
+    .main-content .primary-btn:hover,
+    .main-content .search-btn:hover {
+        transform: none;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY — REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* ==========================================
+   PRESERVE HIDDEN ELEMENTS
+   ========================================== */
+
+[data-notification-count][hidden],
+.topbar [data-profile-image][hidden],
+.topbar [data-profile-icon][hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   PREMIUM SMOOTH ANIMATION ENHANCEMENT
+   ========================================== */
+
+:root {
+    --ui-transition: 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* SMOOTH SIDEBAR */
+
+.dashboard-layout .sidebar {
+    transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* SMOOTH PAGE ENTRANCE */
+
+@keyframes sakaytaFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-content .welcome-section,
+.main-content .stats-grid,
+.main-content .trip-search-card,
+.main-content .content-card {
+    animation: sakaytaFadeUp 800ms
+        cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.main-content .welcome-section {
+    animation-delay: 0ms;
+}
+
+.main-content .stats-grid {
+    animation-delay: 100ms;
+}
+
+.main-content .trip-search-card {
+    animation-delay: 200ms;
+}
+
+.main-content .content-card {
+    animation-delay: 300ms;
+}
+
+/* SMOOTH CARD HOVER */
+
+.main-content .stat-card {
+    transition:
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 450ms ease,
+        border-color 450ms ease;
+}
+
+@media (hover: hover) {
+
+    .main-content .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+}
+
+/* SMOOTH PROFILE DROPDOWN */
+
+.topbar .profile-dropdown {
+    transition:
+        opacity 450ms ease,
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 450ms ease;
+}
+
+/* SMOOTH MODAL ENTRANCE */
+
+dialog[open] {
+    animation: sakaytaModalIn 500ms
+        cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
